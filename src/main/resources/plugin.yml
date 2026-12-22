@@ -5,6 +5,8 @@ api-version: '1.21'
 authors: [Optium]
 description: Adaptive server performance control
 website: https://github.com/passingthekey/optium-paper
+# Update source metadata (GitHub Releases): read by PluginUpdater.
+github-repo: "passingthekey/optium-paper"
 commands:
   optium:
     description: Show Optium status or report, reload config, or list commands
