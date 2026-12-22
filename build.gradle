@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.optium.paper'
+version = '1.2.1'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    // Optium's shared core module: configuration model, adaptive policy and tuning
+    // maths. It is listed under `libraries:` in plugin.yml so Paper resolves it from
+    // Maven Central at startup; the plugin therefore does not bundle or shade it.
+    compileOnly 'io.github.passingthekey:optium-core:1.2.1'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') {
+        expand 'version': project.version
+    }
+}
+
+tasks.named('jar') {
+    archiveFileName = "optium-paper-${project.version}.jar"
+    preserveFileTimestamps = true
+    reproducibleFileOrder = true
+    manifest {
+        attributes(
+                'Implementation-Title': 'Optium',
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': 'Optium',
+                'Implementation-Url': 'https://github.com/passingthekey/optium-paper',
+                'Built-By': 'Optium',
+                'Build-Jdk-Spec': JavaVersion.current().majorVersion
+        )
+    }
+}
