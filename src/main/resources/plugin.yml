@@ -11,7 +11,3 @@ commands:
   optium:
     description: Show Optium status or report, reload config, or list commands
     usage: /optium [status|report|reload|help]
-# Shared Optium core module: configuration model, adaptive policy and tuning maths.
-# Paper resolves this coordinate from Maven Central when the plugin loads.
-libraries:
-  - io.github.passingthekey:optium-core:1.2.2

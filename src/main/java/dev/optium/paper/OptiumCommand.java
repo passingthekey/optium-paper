@@ -1,8 +1,5 @@
 package dev.optium.paper;
 
-import dev.optium.core.OptimizationEngine;
-import dev.optium.core.OptiumConfig;
-import dev.optium.core.TuningPlan;
 import org.bukkit.Bukkit;
 import org.bukkit.GameRule;
 import org.bukkit.World;

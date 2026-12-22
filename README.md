@@ -1,6 +1,6 @@
 # Optium
 
-Adaptive performance control for Paper 1.21 servers.
+Adaptive performance control for Paper 1.21 servers — a single self-contained plugin jar.
 
 Optium watches the server's average tick time, smooths it over a short window and adjusts the settings that cost the most when the server is busy, then restores them as the server recovers.
 
@@ -69,31 +69,32 @@ Settings live in `plugins/Optium/optium.json`. The default file is written on fi
 | `adaptivePlayerViewDistance` | `true` | Clamp per-player view distance to the current plan. |
 | `adaptivePlayerSimulationDistance` | `true` | Clamp per-player simulation distance to the current plan. |
 
-## Architecture
+## How it works
 
-Optium is split into two modules:
+The plugin is self-contained — there are no external runtime dependencies.
 
-| Module | Repository | Contents |
-|---|---|---|
-| `optium-paper` | this repository | Paper platform adapter: sampling loop, world and gamerule tuning, per-player distance clamping, drop cleanup, commands |
-| `optium-core` | [passingthekey/optium-core](https://github.com/passingthekey/optium-core) | Shared core: `OptiumConfig` (schema, defaults, validation), `OptimizationEngine` + `AdaptivePolicy` + `TickWindow` (smoothed sampling and policy), `TuningPlan` (reduction and pacing maths) |
+| Class | Responsibility |
+|---|---|
+| `OptiumPlugin` | Entry point: loads the config, wires the adapters together, schedules tasks, restores everything on disable. |
+| `PerformanceMonitor` | Sampling task: reads average tick time and TPS, keeps a short TPS history and forwards each sample to the engine. |
+| `OptimizationEngine` / `AdaptivePolicy` / `TickWindow` | Smoothed sampling and the adaptive state machine; produces a `TuningPlan` per sample. |
+| `TuningPlan` | Immutable sample result (distances, reduction steps, pacing multiplier) with the reduction/pacing helpers. |
+| `OptiumConfig` | Configuration schema: defaults, JSON load/save and validation. |
+| `WorldTuner` | Captures original world settings and applies a `TuningPlan` to view/simulation distance, gamerules, spawn limits and pacing. |
+| `PlayerViewAdapter` | Clamps per-player view and simulation distances and restores them on leave/disable. |
+| `DropCleaner` | Removes old dropped items and experience orbs while the plugin is throttled. |
+| `OptiumCommand` | `/optium status`, `report`, `reload`, `help` and tab completion. |
 
-`optium-core` is a normal Maven Central library (`io.github.passingthekey:optium-core`). It is declared in `plugin.yml`:
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
-```yaml
-libraries:
-  - io.github.passingthekey:optium-core:1.2.2
-```
+## Update checks
 
-so Paper resolves it from Maven Central when the plugin loads. It is also a `compileOnly` dependency of this project — it is never shaded or bundled into `optium-paper-1.2.2.jar`. Keeping the policy and configuration model in a shared module lets other Optium platform adapters reuse the same engine and keeps the numeric tuning rules in one place.
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the class-by-class breakdown.
+`plugin.yml` includes `github-repo: "passingthekey/optium-paper"`, the standard metadata understood by PluginUpdater, so servers running that updater can detect new Optium releases published on GitHub.
 
 ## Requirements
 
 - Paper 1.21.x
 - Java 21+
-- `io.github.passingthekey:optium-core:1.2.2` (resolved automatically by Paper)
 
 ## Build
 
@@ -101,7 +102,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the class-by-class breakdow
 ./gradlew build
 ```
 
-The output jar is `build/libs/optium-paper-1.2.2.jar`.
+The output jar is `build/libs/optium-paper-1.2.2.jar`. The Paper API is a `compileOnly` dependency and is not bundled.
 
 ## License
 

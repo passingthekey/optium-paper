@@ -12,10 +12,6 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    // Optium's shared core module: configuration model, adaptive policy and tuning
-    // maths. It is listed under `libraries:` in plugin.yml so Paper resolves it from
-    // Maven Central at startup; the plugin therefore does not bundle or shade it.
-    compileOnly 'io.github.passingthekey:optium-core:1.2.2'
 }
 
 java {

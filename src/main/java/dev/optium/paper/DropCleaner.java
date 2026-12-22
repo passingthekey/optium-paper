@@ -1,6 +1,5 @@
 package dev.optium.paper;
 
-import dev.optium.core.OptiumConfig;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.ExperienceOrb;

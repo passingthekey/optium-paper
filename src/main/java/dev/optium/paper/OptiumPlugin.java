@@ -1,7 +1,5 @@
 package dev.optium.paper;
 
-import dev.optium.core.OptiumConfig;
-import dev.optium.core.TuningPlan;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -17,13 +15,11 @@ import java.nio.file.Path;
  * {@link TuningPlan} to worlds and gamerules ({@link WorldTuner}), players
  * ({@link PlayerViewAdapter}) and lagging drops ({@link DropCleaner}).</p>
  *
- * <p>The configuration model, the smoothed sampling window, the adaptive
- * policy and the tuning maths live in the shared {@code optium-core} module
- * (declared under {@code libraries:} in {@code plugin.yml} and resolved by
- * Paper from Maven Central on startup). Keeping that logic in one core module
- * means every Optium platform adapter uses the same policy and the numeric
- * tuning rules live in a single audited place instead of being duplicated per
- * platform.</p>
+ * <p>Configuration loading and validation ({@link OptiumConfig}), the smoothed
+ * sampling window and adaptive policy ({@link OptimizationEngine},
+ * {@link AdaptivePolicy}) and the tuning maths ({@link TuningPlan}) live in
+ * small, focused classes alongside the platform glue so each part stays easy
+ * to follow.</p>
  */
 public final class OptiumPlugin extends JavaPlugin {
     private OptiumConfig activeConfig;

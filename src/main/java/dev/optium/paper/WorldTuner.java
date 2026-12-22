@@ -1,7 +1,5 @@
 package dev.optium.paper;
 
-import dev.optium.core.OptiumConfig;
-import dev.optium.core.TuningPlan;
 import org.bukkit.Bukkit;
 import org.bukkit.GameRule;
 import org.bukkit.World;
@@ -18,8 +16,8 @@ import java.util.UUID;
  * the server exactly as it was.
  *
  * <p>The numeric policy behind the plan (how many reduction steps, spawn limit
- * steps, pacing multiplier) comes from {@code optium-core}; this class is the
- * Paper side that maps those values onto world and gamerule APIs.</p>
+ * steps, pacing multiplier) is computed by {@link TuningPlan}; this class maps
+ * those values onto world and gamerule APIs.</p>
  */
 final class WorldTuner {
     private static final class WorldDefaults {

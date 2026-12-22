@@ -1,9 +1,5 @@
 package dev.optium.paper;
 
-import dev.optium.core.OptimizationEngine;
-import dev.optium.core.OptiumConfig;
-import dev.optium.core.OptiumCore;
-import dev.optium.core.TuningPlan;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -12,7 +8,7 @@ import java.util.Deque;
 
 /**
  * Owns the sampling loop. Each pass records average tick time and TPS, feeds
- * the tick time into the {@code optium-core} optimization engine and forwards
+ * the tick time into the optimization engine and forwards
  * the resulting plan to the plugin. It also keeps a short TPS history so
  * {@code /optium report} can show recent server health.
  */
