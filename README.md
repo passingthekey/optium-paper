@@ -82,10 +82,10 @@ Optium is split into two modules:
 
 ```yaml
 libraries:
-  - io.github.passingthekey:optium-core:1.2.1
+  - io.github.passingthekey:optium-core:1.2.2
 ```
 
-so Paper resolves it from Maven Central when the plugin loads. It is also a `compileOnly` dependency of this project — it is never shaded or bundled into `optium-paper-1.2.1.jar`. Keeping the policy and configuration model in a shared module lets other Optium platform adapters reuse the same engine and keeps the numeric tuning rules in one place.
+so Paper resolves it from Maven Central when the plugin loads. It is also a `compileOnly` dependency of this project — it is never shaded or bundled into `optium-paper-1.2.2.jar`. Keeping the policy and configuration model in a shared module lets other Optium platform adapters reuse the same engine and keeps the numeric tuning rules in one place.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the class-by-class breakdown.
 
@@ -93,7 +93,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the class-by-class breakdow
 
 - Paper 1.21.x
 - Java 21+
-- `io.github.passingthekey:optium-core:1.2.1` (resolved automatically by Paper)
+- `io.github.passingthekey:optium-core:1.2.2` (resolved automatically by Paper)
 
 ## Build
 
@@ -101,7 +101,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the class-by-class breakdow
 ./gradlew build
 ```
 
-The output jar is `build/libs/optium-paper-1.2.1.jar`.
+The output jar is `build/libs/optium-paper-1.2.2.jar`.
 
 ## License
 

@@ -12,4 +12,4 @@ commands:
 # Shared Optium core module: configuration model, adaptive policy and tuning maths.
 # Paper resolves this coordinate from Maven Central when the plugin loads.
 libraries:
-  - io.github.passingthekey:optium-core:1.2.1
+  - io.github.passingthekey:optium-core:1.2.2

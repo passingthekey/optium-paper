@@ -2,7 +2,7 @@
 
 All notable changes to Optium are documented here.
 
-## [1.2.1]
+## [1.2.2]
 
 ### Added
 - Smoothed tick sampling with a configurable `sampleWindowSize` window.

@@ -26,7 +26,7 @@ A separate library (`io.github.passingthekey:optium-core`, published to Maven Ce
 | `AdaptivePolicy` | The adaptive state machine: retreat/recovery thresholds, sample counters and distance bounds. |
 | `TickWindow` | Rolling average used to smooth samples. |
 | `TuningPlan` | Immutable result of one sample: target distances, reduction steps, pacing multiplier, plus the `reduce` / `scaleTicks` helpers the adapter uses. |
-| `OptiumCore` | Public entry point: `init(Plugin)` and `newEngine(OptiumConfig)`. |
+| `OptiumCore` | Public entry point: `newEngine(OptiumConfig)` and `newAdaptivePolicy(AdaptivePolicy.Settings)`. |
 
 ## Dependency wiring
 
@@ -34,7 +34,7 @@ A separate library (`io.github.passingthekey:optium-core`, published to Maven Ce
 
 ```yaml
 libraries:
-  - io.github.passingthekey:optium-core:1.2.1
+  - io.github.passingthekey:optium-core:1.2.2
 ```
 
 Paper's plugin loader downloads the artifact (and its POM-declared dependencies) from Maven Central into the server's `libraries/` folder and adds it to the plugin's classpath before `onEnable`. In this project it is a `compileOnly` dependency: it is not shaded or relocated into the plugin jar, so the published plugin stays small and the core library can be updated or reused independently.

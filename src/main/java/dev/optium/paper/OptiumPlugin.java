@@ -1,7 +1,6 @@
 package dev.optium.paper;
 
 import dev.optium.core.OptiumConfig;
-import dev.optium.core.OptiumCore;
 import dev.optium.core.TuningPlan;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -38,8 +37,6 @@ public final class OptiumPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         getDataFolder().mkdirs();
-        // Start the shared core runtime (event hooks + management menu).
-        OptiumCore.init(this);
 
         worldTuner = new WorldTuner();
         playerViewAdapter = new PlayerViewAdapter(this);
