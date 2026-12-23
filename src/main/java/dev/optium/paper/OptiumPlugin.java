@@ -127,6 +127,7 @@ public final class OptiumPlugin extends JavaPlugin {
     }
 
     void reloadOptium(CommandSender sender) {
+        OptiumCore.init(this);
         Path configPath = getDataFolder().toPath().resolve("optium.json");
         try {
             applyConfig(OptiumConfig.load(configPath));
