@@ -3,7 +3,6 @@ package dev.optium.paper;
 import dev.optium.core.AdaptivePolicy;
 import dev.optium.core.OptimizationEngine;
 import dev.optium.core.OptiumConfig;
-import dev.optium.core.OptiumCore;
 import dev.optium.core.TuningPlan;
 
 import org.bukkit.Bukkit;
@@ -41,7 +40,6 @@ public final class OptiumPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         getDataFolder().mkdirs();
-        OptiumCore.init(this);
 
         worldTuner = new WorldTuner();
         playerViewAdapter = new PlayerViewAdapter(this);
@@ -127,7 +125,6 @@ public final class OptiumPlugin extends JavaPlugin {
     }
 
     void reloadOptium(CommandSender sender) {
-        OptiumCore.init(this);
         Path configPath = getDataFolder().toPath().resolve("optium.json");
         try {
             applyConfig(OptiumConfig.load(configPath));

@@ -40,7 +40,7 @@ Paper's plugin loader downloads the coordinates (and their POM-declared dependen
 
 | Class | Responsibility |
 |---|---|
-| `OptiumCore` | Public entry point: `init(Plugin)`, `newEngine(OptiumConfig)`, `newAdaptivePolicy(AdaptivePolicy.Settings)`. |
+| `OptiumCore` | Public entry point: `newEngine(OptiumConfig)`, `newAdaptivePolicy(AdaptivePolicy.Settings)`. |
 | `OptimizationEngine` | Smooths raw tick-time samples with `TickWindow`, runs `AdaptivePolicy` and produces a `TuningPlan`. |
 
 ## Platform adapter (`optium-paper`, this repository)
