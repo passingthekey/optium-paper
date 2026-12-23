@@ -142,7 +142,11 @@ final class WorldTuner {
         defaults.ambientSpawnLimit = world.getAmbientSpawnLimit();
         defaults.waterAnimalSpawnLimit = world.getWaterAnimalSpawnLimit();
         for (SpawnCategory category : SpawnCategory.values()) {
-            defaults.ticksPerSpawns.put(category, clampTicks(world.getTicksPerSpawns(category)));
+            try {
+                defaults.ticksPerSpawns.put(category, clampTicks(world.getTicksPerSpawns(category)));
+            } catch (IllegalArgumentException ignored) {
+                // Category is not backed by this server implementation (e.g. MISC on Paper).
+            }
         }
         return defaults;
     }
