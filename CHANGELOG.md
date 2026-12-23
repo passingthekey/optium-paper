@@ -16,7 +16,7 @@ All notable changes to Optium are documented here.
 - `github-repo` metadata in `plugin.yml` for PluginUpdater release checks.
 
 ### Changed
-- Configuration, adaptive policy, sampling window and tuning maths live in focused classes inside the plugin (`OptiumConfig`, `OptimizationEngine`, `AdaptivePolicy`, `TuningPlan`), so Optium ships as a single self-contained jar.
+- Configuration (`optium-config`), policy and tuning maths (`optium-policy`), TPS metrics (`optium-metrics`) and the engine (`optium-core`) are provided by separate Maven Central library modules resolved through Paper's `libraries:` mechanism.
 - All world, gamerule and player settings are captured and restored when the plugin disables.
 
 ## [1.2.0]

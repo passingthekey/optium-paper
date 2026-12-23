@@ -1,5 +1,11 @@
 package dev.optium.paper;
 
+import dev.optium.core.AdaptivePolicy;
+import dev.optium.core.OptimizationEngine;
+import dev.optium.core.OptiumConfig;
+import dev.optium.core.OptiumCore;
+import dev.optium.core.TuningPlan;
+
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -15,11 +21,13 @@ import java.nio.file.Path;
  * {@link TuningPlan} to worlds and gamerules ({@link WorldTuner}), players
  * ({@link PlayerViewAdapter}) and lagging drops ({@link DropCleaner}).</p>
  *
- * <p>Configuration loading and validation ({@link OptiumConfig}), the smoothed
- * sampling window and adaptive policy ({@link OptimizationEngine},
- * {@link AdaptivePolicy}) and the tuning maths ({@link TuningPlan}) live in
- * small, focused classes alongside the platform glue so each part stays easy
- * to follow.</p>
+ * <p>Configuration loading and validation ({@link OptiumConfig}) comes from the
+ * {@code optium-config} module, the adaptive policy and tuning maths
+ * ({@link AdaptivePolicy}, {@link OptimizationEngine}, {@link TuningPlan}) from
+ * {@code optium-policy} and {@code optium-core}, and TPS history tracking from
+ * {@code optium-metrics}. Paper resolves those Maven Central coordinates via
+ * the {@code libraries:} section of {@code plugin.yml}; none of them are shaded
+ * into this jar.</p>
  */
 public final class OptiumPlugin extends JavaPlugin {
     private OptiumConfig activeConfig;
@@ -33,6 +41,7 @@ public final class OptiumPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         getDataFolder().mkdirs();
+        OptiumCore.init(this);
 
         worldTuner = new WorldTuner();
         playerViewAdapter = new PlayerViewAdapter(this);

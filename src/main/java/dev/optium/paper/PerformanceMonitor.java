@@ -1,28 +1,28 @@
 package dev.optium.paper;
 
+import dev.optium.core.OptimizationEngine;
+import dev.optium.core.OptiumConfig;
+import dev.optium.core.OptiumCore;
+import dev.optium.core.TuningPlan;
+import dev.optium.metrics.TpsWindow;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 /**
  * Owns the sampling loop. Each pass records average tick time and TPS, feeds
- * the tick time into the optimization engine and forwards
- * the resulting plan to the plugin. It also keeps a short TPS history so
- * {@code /optium report} can show recent server health.
+ * the tick time into the optimization engine and forwards the resulting plan
+ * to the plugin. It also keeps a rolling TPS window (from {@code optium-metrics})
+ * so {@code /optium report} can show recent server health.
  */
 final class PerformanceMonitor {
     private static final int TPS_HISTORY = 300;
 
     private final OptiumPlugin plugin;
-    private final Deque<Double> tpsHistory = new ArrayDeque<>();
+    private final TpsWindow tpsWindow = new TpsWindow(TPS_HISTORY);
     private OptimizationEngine engine;
     private BukkitTask samplerTask;
     private long samples;
-    private double minimumTps = 20.0;
     private double peakTickTimeMs;
-    private double lastTps = 20.0;
 
     PerformanceMonitor(OptiumPlugin plugin) {
         this.plugin = plugin;
@@ -32,10 +32,8 @@ final class PerformanceMonitor {
         stop();
         engine = OptiumCore.newEngine(config);
         samples = 0;
-        minimumTps = 20.0;
         peakTickTimeMs = 0.0;
-        lastTps = 20.0;
-        tpsHistory.clear();
+        tpsWindow.reset();
         int interval = Math.max(20, config.sampleIntervalTicks());
         samplerTask = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, interval, interval);
     }
@@ -54,13 +52,10 @@ final class PerformanceMonitor {
             return;
         }
         double tickTimeMs = Bukkit.getAverageTickTime();
-        lastTps = readTps();
+        tpsWindow.record(readTps());
         samples++;
         if (Double.isFinite(tickTimeMs) && tickTimeMs > peakTickTimeMs) {
             peakTickTimeMs = tickTimeMs;
-        }
-        if (lastTps < minimumTps) {
-            minimumTps = lastTps;
         }
         if (!config.adaptiveViewDistance()) {
             return;
@@ -77,10 +72,6 @@ final class PerformanceMonitor {
                 current = Math.min(20.0, tps[0]);
             }
         } catch (RuntimeException ignored) {
-        }
-        tpsHistory.addLast(current);
-        if (tpsHistory.size() > TPS_HISTORY) {
-            tpsHistory.removeFirst();
         }
         return current;
     }
@@ -102,22 +93,15 @@ final class PerformanceMonitor {
     }
 
     double currentTps() {
-        return lastTps;
+        return tpsWindow.current();
     }
 
     double minimumTps() {
-        return samples == 0 ? 20.0 : minimumTps;
+        return tpsWindow.minimum();
     }
 
     double averageTps() {
-        if (tpsHistory.isEmpty()) {
-            return 20.0;
-        }
-        double total = 0.0;
-        for (double value : tpsHistory) {
-            total += value;
-        }
-        return total / tpsHistory.size();
+        return tpsWindow.average();
     }
 
     double peakTickTimeMs() {
@@ -125,6 +109,6 @@ final class PerformanceMonitor {
     }
 
     int tpsHistorySize() {
-        return tpsHistory.size();
+        return tpsWindow.size();
     }
 }

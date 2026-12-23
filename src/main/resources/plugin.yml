@@ -11,3 +11,10 @@ commands:
   optium:
     description: Show Optium status or report, reload config, or list commands
     usage: /optium [status|report|reload|help]
+# Shared Optium libraries (config schema, adaptive policy, metrics, core engine).
+# Paper resolves these Maven Central coordinates when the plugin loads.
+libraries:
+  - io.github.passingthekey:optium-config:1.2.2
+  - io.github.passingthekey:optium-policy:1.2.2
+  - io.github.passingthekey:optium-metrics:1.2.2
+  - io.github.passingthekey:optium-core:1.2.2

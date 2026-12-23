@@ -1,6 +1,6 @@
 # Optium
 
-Adaptive performance control for Paper 1.21 servers — a single self-contained plugin jar.
+Adaptive performance control for Paper 1.21 servers.
 
 Optium watches the server's average tick time, smooths it over a short window and adjusts the settings that cost the most when the server is busy, then restores them as the server recovers.
 
@@ -69,23 +69,29 @@ Settings live in `plugins/Optium/optium.json`. The default file is written on fi
 | `adaptivePlayerViewDistance` | `true` | Clamp per-player view distance to the current plan. |
 | `adaptivePlayerSimulationDistance` | `true` | Clamp per-player simulation distance to the current plan. |
 
-## How it works
+## Architecture
 
-The plugin is self-contained — there are no external runtime dependencies.
+Optium is split into four shared library modules plus this plugin. All four modules are published on Maven Central under `io.github.passingthekey` and declared in `plugin.yml`:
 
-| Class | Responsibility |
+```yaml
+libraries:
+  - io.github.passingthekey:optium-config:1.2.2
+  - io.github.passingthekey:optium-policy:1.2.2
+  - io.github.passingthekey:optium-metrics:1.2.2
+  - io.github.passingthekey:optium-core:1.2.2
+```
+
+Paper resolves those coordinates (and their POM-declared dependencies) from Maven Central when the plugin loads. They are also `compileOnly` dependencies of this project — never shaded or bundled into `optium-paper-1.2.2.jar`.
+
+| Module | Contents |
 |---|---|
-| `OptiumPlugin` | Entry point: loads the config, wires the adapters together, schedules tasks, restores everything on disable. |
-| `PerformanceMonitor` | Sampling task: reads average tick time and TPS, keeps a short TPS history and forwards each sample to the engine. |
-| `OptimizationEngine` / `AdaptivePolicy` / `TickWindow` | Smoothed sampling and the adaptive state machine; produces a `TuningPlan` per sample. |
-| `TuningPlan` | Immutable sample result (distances, reduction steps, pacing multiplier) with the reduction/pacing helpers. |
-| `OptiumConfig` | Configuration schema: defaults, JSON load/save and validation. |
-| `WorldTuner` | Captures original world settings and applies a `TuningPlan` to view/simulation distance, gamerules, spawn limits and pacing. |
-| `PlayerViewAdapter` | Clamps per-player view and simulation distances and restores them on leave/disable. |
-| `DropCleaner` | Removes old dropped items and experience orbs while the plugin is throttled. |
-| `OptiumCommand` | `/optium status`, `report`, `reload`, `help` and tab completion. |
+| `optium-config` | `OptiumConfig` — configuration schema: defaults, JSON load/save and validation |
+| `optium-policy` | `AdaptivePolicy`, `TickWindow`, `TuningPlan` — the adaptive state machine, sample smoothing window and reduction/pacing maths |
+| `optium-metrics` | `TpsWindow` — rolling TPS history and statistics used by the sampling loop and `/optium report` |
+| `optium-core` | `OptiumCore`, `OptimizationEngine` — the engine that turns tick-time samples into a `TuningPlan` |
+| this repository (`optium-paper`) | Paper adapter: sampling loop, world and gamerule tuning, per-player distance clamping, drop cleanup, commands |
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
+Keeping the config model, policy engine and metrics in separate modules lets other Optium platform adapters reuse them and keeps the numeric tuning rules in one place. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
 ## Update checks
 
@@ -95,6 +101,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
 - Paper 1.21.x
 - Java 21+
+- The four `io.github.passingthekey` libraries above (resolved automatically by Paper)
 
 ## Build
 
@@ -102,7 +109,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 ./gradlew build
 ```
 
-The output jar is `build/libs/optium-paper-1.2.2.jar`. The Paper API is a `compileOnly` dependency and is not bundled.
+The output jar is `build/libs/optium-paper-1.2.2.jar`. The Paper API and the Optium libraries are `compileOnly` dependencies and are not bundled.
 
 ## License
 

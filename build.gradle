@@ -12,6 +12,12 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    // Shared Optium libraries: declared under `libraries:` in plugin.yml so Paper
+    // resolves them from Maven Central at startup. Never shaded into this jar.
+    compileOnly 'io.github.passingthekey:optium-config:1.2.2'
+    compileOnly 'io.github.passingthekey:optium-policy:1.2.2'
+    compileOnly 'io.github.passingthekey:optium-metrics:1.2.2'
+    compileOnly 'io.github.passingthekey:optium-core:1.2.2'
 }
 
 java {
